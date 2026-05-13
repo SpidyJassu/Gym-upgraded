@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+
+<style>
+body {
+    background: url("{% static 'images/gym2.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+}
+</style>
+
+<div class="row" style="min-height: 75vh;">
+<div class = "col-md-7 text-white ">
+    <h1 class="mb-3">Welcome to No Mercy Gym</h1>
+    <p>Simple gym management system built using Python,Django, HTML, CSS, 
+        Sqlite and Bootstrap</p>
+        <p>Manage members, attendance and more</p>
+</div>
+
+<div class="col-md-5">
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white text-center">
+        Quick Access
+    </div>
+
+<div class="card-body d-flex flex-column justify-content-center">
+
+                    
+                    <!-- <a href="/member-login" class="btn btn-success mb-3">
+                        Member Login
+                    </a>
+
+                    <a href="/admin-login" class="btn btn-dark mb-4">
+                        Admin Login
+                    </a> -->
+
+      <hr>
+
+      <h6>Our Features</h6>
+      <ul class="list-unstyled text-left">
+        <li>✔ Member Management</li>
+        <li>✔ Attendance Tracking</li>
+        <li>✔ Payment Records</li>
+      </ul>
+
+</div>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

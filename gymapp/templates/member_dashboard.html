@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Welcome, {{ request.user.username }}</h2>
+
+<h3>BMI Details</h3>
+
+<p><strong>Height:</strong> {{ member.height }} cm</p>
+<p><strong>Weight:</strong> {{ member.weight }} kg</p>
+
+<p><strong>BMI:</strong> {{ bmi }}</p>
+<p><strong>Status:</strong> {{ bmi_status }}</p>
+
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <h5>Add Weight</h5>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-2">
+                <input type="number" step="0.1" name="weight" placeholder="Enter weight (kg)" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Add</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <h5>Goal Prediction</h5>
+
+        <p><strong>Target Weight:</strong> 
+            {% if member.target_weight %}
+                {{ member.target_weight }} kg
+            {% else %}
+                Not set
+            {% endif %}
+        </p>
+
+        {% if predicted_weight is not None %}
+            <p><strong>Next Estimated Weight:</strong> {{ predicted_weight }} kg</p>
+            <p><strong>Estimated Days to Goal:</strong> {{ days_needed }} days</p>
+        {% else %}
+            <p class="text-muted">Not enough weight history to generate prediction.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <h5>Fitness Score</h5>
+
+        <p><strong>Your Score:</strong> {{ fitness_score }} / 100</p>
+
+        {% if fitness_score >= 80 %}
+            <p class="text-success">Excellent Fitness </p>
+        {% elif fitness_score >= 50 %}
+            <p class="text-warning">Average Fitness </p>
+        {% else %}
+            <p class="text-danger">Needs Improvement </p>
+        {% endif %}
+    </div>
+</div>
+
+<p><strong>Breakdown:</strong></p>
+<ul>
+    <li>BMI Score</li>
+    <li>Attendance Consistency</li>
+    <li>Weight Tracking Consistency</li>
+</ul>
+
+{% endblock %}

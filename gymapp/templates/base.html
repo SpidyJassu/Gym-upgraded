@@ -1,0 +1,119 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Gym Management System</title>
+ </head>
+ <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+        <i class="fa-solid fa-dumbbell"></i> No Mercy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#three" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="three">
+      <ul class="navbar-nav ms-auto ">
+       {% if user.is_authenticated %}
+          {% if user.role == 'ADMIN' %}
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_dashboard' %}">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_members_list' %}">Members</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_plans_list' %}">Plans</a>
+        </li>
+
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_trainers_list' %}">Trainers</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_payments_list' %}">Payments</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'admin_attendance_list' %}">Attendance</a>
+        </li>
+
+
+
+
+          {% elif user.role == 'MEMBER' %}
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'member_dashboard' %}">Dashboard</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'member_profile' %}">My Profile</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'member_membership' %}">Membership</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'member_attendance' %}">Attendance</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'member_payments' %}">Payments</a>
+            </li>           
+
+            {% endif %}
+
+            <li class="nav-item">
+              <a class="nav-link active"  href="{% url 'logout' %}">Logout</a>
+            </li>
+        
+        {% else %}
+
+        <li class="nav-item">
+          <a class="nav-link active"  href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'admin_login' %}">Admin Login</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'member_login' %}">Member Login</a>
+        </li>
+        
+        {% endif %}
+        
+        
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+
+    <div class="container mt-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" ></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}
+    {% endblock content %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+ </body>
+ </html>

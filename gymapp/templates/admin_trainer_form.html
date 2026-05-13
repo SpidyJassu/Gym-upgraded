@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">
+    {% if mode == 'add' %} Add Trainer {% else %} Edit Trainer {% endif %}
+</h2>
+
+<form method ="post" class="row g-3 w-75">
+    {% csrf_token %}
+    <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" value="{{trainer.name|default:''}}">  
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Mobile</label>
+        <input type="tel" name="mobile" class="form-control" value="{{trainer.mobile|default:''}}" maxlength="10">  
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Specialization</label>
+        <input type="text" name="specialization" class="form-control" value="{{trainer.specialization|default:''}}">  
+    </div>
+
+    
+
+    <div class="col-md-12">
+        <button type="submit" class="btn btn-primary">
+            {% if mode == 'add' %} Add Trainer {% else %} Edit Trainer {% endif %}
+        </button>
+        <a href="{% url 'admin_trainers_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+    
+
+</form>
+{% endblock %}
